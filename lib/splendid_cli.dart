@@ -57,6 +57,7 @@ export 'src/services/screen_service.dart';
 export 'src/services/test_service.dart';
 export 'src/services/unused_classes_service.dart';
 export 'src/services/unused_l10n_service.dart';
+export 'src/services/update_check_service.dart';
 
 /// Top-level command runner for the Splendid CLI.
 ///

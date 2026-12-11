@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
 
 /// Dialog widget for generating test files for Dart classes and Flutter
@@ -119,7 +119,7 @@ class _GenerateTestDialogState extends State<GenerateTestDialog> {
                 padding: const EdgeInsets.only(bottom: 16),
                 child: RadioGroup<String>(
                   groupValue: _testType,
-                  onChanged: (String? value) {
+                  onChanged: (value) {
                     setState(() {
                       _testType = value ?? 'auto';
                     });
@@ -185,7 +185,7 @@ class _GenerateTestDialogState extends State<GenerateTestDialog> {
                   value: _force,
                   onChanged: _isGenerating
                       ? null
-                      : (bool? value) {
+                      : (value) {
                           setState(() {
                             _force = value ?? false;
                           });

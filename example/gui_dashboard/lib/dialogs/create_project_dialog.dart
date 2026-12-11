@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Dialog widget for creating new Flutter projects.
 ///
@@ -133,13 +133,13 @@ class _CreateProjectDialogState extends State<CreateProjectDialog> {
                   child: Wrap(
                     spacing: 8,
                     runSpacing: 4,
-                    children: _platforms.entries.map((MapEntry<String, bool> entry) {
+                    children: _platforms.entries.map((entry) {
                       return FilterChip(
                         label: Text(_getPlatformDisplayName(entry.key)),
                         selected: entry.value,
                         onSelected: _isCreating
                             ? null
-                            : (bool selected) {
+                            : (selected) {
                                 setState(() {
                                   _platforms[entry.key] = selected;
                                 });
@@ -158,7 +158,7 @@ class _CreateProjectDialogState extends State<CreateProjectDialog> {
                     value: _force,
                     onChanged: _isCreating
                         ? null
-                        : (bool? value) {
+                        : (value) {
                             setState(() {
                               _force = value ?? false;
                             });
@@ -328,8 +328,8 @@ class _CreateProjectDialogState extends State<CreateProjectDialog> {
     }
 
     final List<String> selectedPlatforms = _platforms.entries
-        .where((MapEntry<String, bool> entry) => entry.value)
-        .map((MapEntry<String, bool> entry) => entry.key)
+        .where((entry) => entry.value)
+        .map((entry) => entry.key)
         .toList();
 
     if (selectedPlatforms.isNotEmpty) {
@@ -354,8 +354,8 @@ class _CreateProjectDialogState extends State<CreateProjectDialog> {
     }
 
     final List<String> selectedPlatforms = _platforms.entries
-        .where((MapEntry<String, bool> entry) => entry.value)
-        .map((MapEntry<String, bool> entry) => entry.key)
+        .where((entry) => entry.value)
+        .map((entry) => entry.key)
         .toList();
 
     if (selectedPlatforms.isEmpty) {

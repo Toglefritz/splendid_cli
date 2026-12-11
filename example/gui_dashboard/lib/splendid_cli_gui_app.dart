@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'screens/dashboard/dashboard_route.dart';
 
@@ -23,9 +23,7 @@ class SplendidCliGuiApp extends StatelessWidget {
 
       // Localization configuration
       localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
       ],
 
       // Theme configuration

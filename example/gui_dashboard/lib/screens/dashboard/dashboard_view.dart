@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../components/command_buttons_grid.dart';
 import '../../components/output_panel.dart';
@@ -134,7 +134,7 @@ class DashboardView extends StatelessWidget {
   Future<void> _showCreateProjectDialog(BuildContext context) async {
     await showDialog<void>(
       context: context,
-      builder: (BuildContext context) => CreateProjectDialog(
+      builder: (context) => CreateProjectDialog(
         onCreateProject: state.createProject,
       ),
     );
@@ -150,7 +150,7 @@ class DashboardView extends StatelessWidget {
   Future<void> _showAddScreenDialog(BuildContext context) async {
     await showDialog<void>(
       context: context,
-      builder: (BuildContext context) => AddScreenDialog(
+      builder: (context) => AddScreenDialog(
         onAddScreen: state.addScreen,
       ),
     );
@@ -166,7 +166,7 @@ class DashboardView extends StatelessWidget {
   Future<void> _showGenerateTestDialog(BuildContext context) async {
     await showDialog<void>(
       context: context,
-      builder: (BuildContext context) => GenerateTestDialog(
+      builder: (context) => GenerateTestDialog(
         projectPath: state.currentProjectPath,
         onGenerateTest: state.generateTest,
       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Dialog widget for adding new screens to Flutter projects.
 ///
@@ -120,7 +120,7 @@ class _AddScreenDialogState extends State<AddScreenDialog> {
                       ),
                     ),
                     ..._getGeneratedFiles().map(
-                      (String file) => Padding(
+                      (file) => Padding(
                         padding: const EdgeInsets.only(left: 16, bottom: 2),
                         child: Text(
                           '• $file',
@@ -145,7 +145,7 @@ class _AddScreenDialogState extends State<AddScreenDialog> {
                   value: _force,
                   onChanged: _isAdding
                       ? null
-                      : (bool? value) {
+                      : (value) {
                           setState(() {
                             _force = value ?? false;
                           });
@@ -285,7 +285,7 @@ class _AddScreenDialogState extends State<AddScreenDialog> {
   /// * snake_case version of the input string
   String _toSnakeCase(String input) {
     return input
-        .replaceAllMapped(RegExp('[A-Z]'), (Match match) => '_${match.group(0)!.toLowerCase()}')
+        .replaceAllMapped(RegExp('[A-Z]'), (match) => '_${match.group(0)!.toLowerCase()}')
         .replaceFirst(RegExp('^_'), '');
   }
 

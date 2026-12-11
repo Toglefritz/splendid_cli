@@ -4,4 +4,4 @@
 /// enforces this so the two cannot drift apart. It is a constant because a
 /// globally activated CLI cannot reliably locate its own `pubspec.yaml` at
 /// runtime.
-const String cliVersion = '11.1.0';
+const String cliVersion = '12.0.0';

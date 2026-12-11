@@ -1,3 +1,9 @@
+## 12.0.0
+
+### MCP Server Removed
+- **Breaking Change**: The built-in MCP (Model Context Protocol) server has been removed, along with the `--mcp-server` flag and the `SplendidMcpServer` and `McpToolRegistry` exports from the `splendid_cli` library
+- **Migration**: AI agents can run the CLI commands directly, for example `splendid_cli create`, `splendid_cli screen`, and `splendid_cli generate-test`, or use an agent skill that describes them
+- **Smaller Dependency Footprint**: The `json_rpc_2` and `stream_channel` packages are no longer dependencies
 ## 11.1.0
 ### Update Notifications
 - **Daily Version Check**: The CLI now checks pub.dev for a newer release the first time it runs each day and shows a banner with the upgrade command when one is available

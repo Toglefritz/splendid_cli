@@ -19,7 +19,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       # Full history is needed to find the commit that set the version.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 

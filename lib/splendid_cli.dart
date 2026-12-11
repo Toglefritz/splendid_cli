@@ -2,15 +2,13 @@
 ///
 /// Splendid CLI provides a complete toolkit for Flutter development with
 /// built-in MVC architecture patterns, code generation, and project management
-/// capabilities. It includes MCP (Model Context Protocol) server functionality
-/// for integration with AI development tools.
+/// capabilities.
 ///
 /// Key Features:
 /// * Project scaffolding with MVC architecture
 /// * Screen generation with route/controller/view pattern
 /// * Test file generation for widgets and classes
 /// * Code formatting and documentation tools
-/// * MCP server for AI tool integration
 ///
 /// Usage:
 /// ```bash
@@ -44,9 +42,6 @@ import 'src/commands/unused_classes_command.dart';
 import 'src/commands/unused_l10n_command.dart';
 import 'src/utils/custom_help.dart';
 
-// Export MCP server components
-export 'src/mcp/mcp_server.dart';
-export 'src/mcp/mcp_tool_registry.dart';
 // Export services for external use
 export 'src/services/comment_formatter_service.dart';
 export 'src/services/dartdoc_formatter_service.dart';

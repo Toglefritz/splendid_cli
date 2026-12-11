@@ -12,8 +12,7 @@ import 'test_service/test_type.dart';
 ///
 /// This service encapsulates the core business logic for test generation,
 /// separating it from CLI-specific concerns like argument parsing and user
-/// interaction. This design enables reuse across different interfaces (CLI, MCP
-/// server, etc.).
+/// interaction. This design enables reuse across different interfaces.
 class TestService {
   /// Creates a new instance of [TestService].
   ///

@@ -18,8 +18,7 @@ import 'project_service/project_setup_result.dart';
 ///
 /// This service encapsulates the core business logic for project operations,
 /// separating it from CLI-specific concerns like argument parsing and user
-/// interaction. This design enables reuse across different interfaces (CLI, MCP
-/// server, etc.).
+/// interaction. This design enables reuse across different interfaces.
 class ProjectService {
   /// Brick loader for handling template loading and caching.
   final BrickLoader _brickLoader;

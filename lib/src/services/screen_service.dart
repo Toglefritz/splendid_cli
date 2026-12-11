@@ -17,8 +17,7 @@ export 'screen_service/screen_service_exception.dart';
 ///
 /// This service encapsulates the core business logic for screen operations,
 /// separating it from CLI-specific concerns like argument parsing and user
-/// interaction. This design enables reuse across different interfaces (CLI, MCP
-/// server, etc.).
+/// interaction. This design enables reuse across different interfaces.
 class ScreenService {
   /// Creates a new instance of [ScreenService].
   ///

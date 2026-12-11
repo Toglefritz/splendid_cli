@@ -24,31 +24,3 @@ splendid_cli gui --project-path /path/to/project
 ```
 
 See [gui_dashboard/README.md](gui_dashboard/README.md) for detailed documentation.
-
-## MCP Server Integration
-
-The `mcp_test.dart` script demonstrates how to interact with the Splendid CLI's MCP (Model Context Protocol) server functionality.
-
-### Features
-- Server initialization and tool discovery
-- Programmatic project creation
-- Screen and test generation
-- Integration with AI development tools
-
-### Usage
-```bash
-# Run the MCP test script
-dart run example/mcp_test.dart
-
-# Start the MCP server
-dart run bin/splendid_cli.dart --mcp-server
-```
-
-## Integration Examples
-
-Both examples show different approaches to integrating with Splendid CLI:
-
-1. **GUI Dashboard**: Human-friendly visual interface for interactive use
-2. **MCP Server**: Machine-friendly API for programmatic integration with AI tools
-
-These examples demonstrate the flexibility of the Splendid CLI architecture and provide starting points for building custom integrations.

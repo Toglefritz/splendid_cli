@@ -1,0 +1,62 @@
+# Safeguard that creates a GitHub release for the latest version published to
+# pub.dev when no matching release exists yet. Publishing is still done
+# manually with `dart pub publish`; this only mirrors it on GitHub.
+name: GitHub Release
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC.
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Full history is needed to find the commit that set the version.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find latest pub.dev version
+        run: |
+          VERSION=$(curl -fsS https://pub.dev/api/packages/splendid_cli | jq -r '.latest.version')
+          echo "Latest pub.dev version: $VERSION"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Check for an existing release
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists. Nothing to do."
+            echo "EXISTS=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Create release
+        if: env.EXISTS != 'true'
+        run: |
+          # The earliest commit that introduced this version in pubspec.yaml.
+          SHA=$(git log --reverse --format=%H -S"version: $VERSION" -- pubspec.yaml | head -n 1)
+          if [ -z "$SHA" ]; then
+            echo "No commit found for $VERSION; using $GITHUB_SHA."
+            SHA="$GITHUB_SHA"
+          fi
+
+          # Release notes: this version's section of CHANGELOG.md.
+          awk -v v="$VERSION" '
+            $0 ~ "^## " v "$" { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "Released to pub.dev: https://pub.dev/packages/splendid_cli/versions/$VERSION" > notes.md
+          fi
+
+          gh release create "v$VERSION" \
+            --target "$SHA" \
+            --title "v$VERSION" \
+            --notes-file notes.md

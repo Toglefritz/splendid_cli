@@ -1,4 +1,11 @@
 ## 11.1.0
+### Update Notifications
+- **Daily Version Check**: The CLI now checks pub.dev for a newer release the first time it runs each day and shows a banner with the upgrade command when one is available
+- **Unobtrusive**: The check runs alongside your command, fails silently when offline, and is skipped in non-interactive environments such as CI or piped output
+### Flutter 3.50.0 Support
+- **Screen Templates**: The `screen` command, including `--blank`, now generates files that import `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`
+- **Generated Tests**: Widget test templates from `generate-test` use the same `material_ui` import
+- **App Template**: Generated apps now require Dart 3.14.0 or later and Flutter 3.50.0 or later
 
 ## 11.0.0
 

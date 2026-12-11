@@ -1,0 +1,23 @@
+# Runs `flutter analyze` on the CLI package itself (everything except example/).
+name: Analyze CLI
+
+on: [push, pull_request]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Paths are listed explicitly so example/ is not analyzed here. Bricks are
+      # already excluded by analysis_options.yaml.
+      - name: Analyze
+        run: flutter analyze lib bin test tool

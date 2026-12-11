@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
-import 'package:splendid_cli/src/services/dartdoc_formatter_service.dart';
 import 'package:test/test.dart';
 
 import '../../helpers/temp_directory_helper.dart';
@@ -72,13 +71,4 @@ class TestClass {}
     });
   });
 
-  group('DartdocFormatterService', () {
-    late DartdocFormatterService service;
-    late TempDirectoryHelper tempDirHelper;
-
-    setUp(() {
-      service = const DartdocFormatterService();
-      tempDirHelper = TempDirectoryHelper();
-    });
-  });
 }

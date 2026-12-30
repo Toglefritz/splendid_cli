@@ -1,3 +1,5 @@
+## 12.0.1
+- **Codebase Maintenance**: Formatting and packaging cleanup, including excluding the Mason brick templates from the published package so pub.dev static analysis passes
 ## 12.0.0
 
 ### MCP Server Removed

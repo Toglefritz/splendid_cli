@@ -1,0 +1,7 @@
+# Mirrors .gitignore (pub ignores .gitignore when .pubignore exists).
+.dart_tool/
+.DS_Store
+
+# Mason brick templates contain Mustache syntax and are not valid Dart, which
+# fails the pub.dev formatting check. The CLI downloads bricks from GitHub.
+bricks/

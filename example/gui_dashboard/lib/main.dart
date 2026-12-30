@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'splendid_cli_gui_app.dart';
 
 /// Entry point for the Splendid CLI GUI Dashboard application.

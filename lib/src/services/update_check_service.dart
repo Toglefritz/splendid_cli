@@ -58,10 +58,7 @@ class UpdateCheckService {
 
   /// Location of the default state file in the user's home directory.
   static File _defaultStateFile() {
-    final String home =
-        Platform.environment['HOME'] ??
-        Platform.environment['USERPROFILE'] ??
-        '.';
+    final String home = Platform.environment['HOME'] ?? Platform.environment['USERPROFILE'] ?? '.';
     return File(path.join(home, '.splendid_cli', 'last_update_check'));
   }
 
@@ -74,25 +71,20 @@ class UpdateCheckService {
   Future<String?> checkForUpdate() async {
     try {
       final String today = _formatDate(_now());
-      if (_stateFile.existsSync() &&
-          _stateFile.readAsStringSync().trim() == today) {
+      if (_stateFile.existsSync() && _stateFile.readAsStringSync().trim() == today) {
         return null;
       }
 
       _stateFile.parent.createSync(recursive: true);
       _stateFile.writeAsStringSync(today);
 
-      final http.Response response = await _client
-          .get(_packageUri)
-          .timeout(_timeout);
+      final http.Response response = await _client.get(_packageUri).timeout(_timeout);
       if (response.statusCode != 200) {
         return null;
       }
 
-      final Map<String, dynamic> body =
-          jsonDecode(response.body) as Map<String, dynamic>;
-      final Map<String, dynamic> latest =
-          body['latest'] as Map<String, dynamic>;
+      final Map<String, dynamic> body = jsonDecode(response.body) as Map<String, dynamic>;
+      final Map<String, dynamic> latest = body['latest'] as Map<String, dynamic>;
       final String latestVersion = latest['version'] as String;
 
       return isNewer(latestVersion, currentVersion) ? latestVersion : null;

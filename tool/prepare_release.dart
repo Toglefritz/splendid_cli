@@ -25,8 +25,7 @@ import 'dart:convert';
 import 'dart:io';
 
 /// Whether ANSI colors and animation should be used.
-final bool _fancy =
-    stdout.hasTerminal && !Platform.environment.containsKey('NO_COLOR');
+final bool _fancy = stdout.hasTerminal && !Platform.environment.containsKey('NO_COLOR');
 
 /// Status values for a step result.
 const String _pass = 'pass';
@@ -39,7 +38,6 @@ typedef StepResult = ({String status, String summary, List<String> details});
 
 /// Wraps [text] in the ANSI [code] when colors are enabled.
 String _c(String code, String text) => _fancy ? '\x1B[${code}m$text\x1B[0m' : text;
-
 
 // Pen colors
 String _green(String t) => _c('32', t);
@@ -198,10 +196,7 @@ Future<StepResult> _runTests() async {
   int skipped = 0;
   final StringBuffer errors = StringBuffer();
 
-  final Future<void> out = process.stdout
-      .transform(utf8.decoder)
-      .transform(const LineSplitter())
-      .forEach((String raw) {
+  final Future<void> out = process.stdout.transform(utf8.decoder).transform(const LineSplitter()).forEach((String raw) {
     Map<String, dynamic> event;
     try {
       event = jsonDecode(raw) as Map<String, dynamic>;
@@ -265,7 +260,8 @@ Future<StepResult> _runPublishDryRun() async {
     case 0:
       return (
         status: _pass,
-        summary: 'package is ready to publish${archive.isEmpty ? '' : ' · ${archive.trim().replaceFirst('Total compressed archive size: ', '').replaceAll(RegExp(r'\.$'), '')}'}',
+        summary:
+            'package is ready to publish${archive.isEmpty ? '' : ' · ${archive.trim().replaceFirst('Total compressed archive size: ', '').replaceAll(RegExp(r'\.$'), '')}'}',
         details: <String>[],
       );
     case 65:

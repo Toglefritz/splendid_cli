@@ -1,0 +1,87 @@
+name: Release
+# Manual release pipeline. Run it from the Actions tab on the main branch.
+#
+# 1. validate: runs tool/prepare_release.dart (version and changelog checks, tests, and
+#    `dart pub publish --dry-run`) for the version in pubspec.yaml, and checks the tag is unused.
+# 2. release: tag the commit, run publish.yml at that tag, then create the GitHub release.
+#
+# pub.dev only accepts a publish from a run whose ref is the release tag, so the tag has to exist before the publish
+# happens. If publishing fails, the tag created by this run is deleted again.
+#
+# The scheduled github_release.yml safeguard stays in place. It skips versions that already have a release, so it only
+# acts for versions published by hand.
+on:
+  workflow_dispatch:
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read version from pubspec.yaml
+        id: version
+        run: echo "version=$(grep '^version:' pubspec.yaml | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: Check the tag is unused
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v${{ steps.version.outputs.version }}" >/dev/null; then
+            echo "::error::Tag v${{ steps.version.outputs.version }} already exists. Bump the version first."
+            exit 1
+          fi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Analyze
+        run: flutter analyze lib bin test tool
+      # Checks version and changelog consistency, runs the test suite and the publish dry run. It exits non-zero if
+      # any of them fails.
+      - name: Prepare release checks
+        run: dart run tool/prepare_release.dart
+  release:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.validate.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Create and push the tag
+        run: |
+          git tag "v$VERSION"
+          git push origin "v$VERSION"
+      - name: Publish to pub.dev
+        run: |
+          gh workflow run publish.yml --ref "v$VERSION"
+          # Wait for the dispatched run to appear, then follow it to completion.
+          RUN_ID=""
+          for _ in $(seq 1 30); do
+            RUN_ID=$(gh run list --workflow publish.yml --branch "v$VERSION" --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId')
+            [ -n "$RUN_ID" ] && break
+            sleep 5
+          done
+          [ -n "$RUN_ID" ] || { echo "::error::The publish run did not start."; exit 1; }
+          gh run watch "$RUN_ID" --exit-status
+      - name: Create the GitHub release
+        run: |
+          # Release notes: this version's section of CHANGELOG.md (headings look like `## 12.0.0`).
+          awk -v v="$VERSION" '
+            $0 ~ "^## " v "$" { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > release_notes.md
+          gh release create "v$VERSION" --verify-tag --title "v$VERSION" --notes-file release_notes.md
+      - name: Remove the tag if publishing failed
+        if: failure()
+        run: |
+          if ! gh release view "v$VERSION" >/dev/null 2>&1; then
+            git push origin --delete "v$VERSION" || true
+          fi
